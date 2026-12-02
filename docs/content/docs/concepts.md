@@ -355,6 +355,10 @@ Supported events:
 - `push` - Code pushed to a branch
 - `incoming` - Manual trigger via incoming webhook
 
+{{< callout type="warning" >}}
+Pull request comments are not an event type. GitHub, for example, delivers them as `issue_comment` webhooks, but Pipelines-as-Code never exposes that name to matching, so an annotation such as `on-event: "[issue_comment]"` never triggers a PipelineRun. To start a PipelineRun from a pull request comment, use the [`on-comment`]({{< relref "/docs/guides/event-matching/comment-and-label" >}}) annotation instead.
+{{< /callout >}}
+
 #### `on-target-branch`
 
 Specifies which branches this pipeline applies to. Supports glob patterns and regular expressions.

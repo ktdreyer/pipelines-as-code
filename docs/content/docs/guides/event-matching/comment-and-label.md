@@ -30,6 +30,8 @@ metadata:
 
 Pipelines-as-Code triggers the `merge-pr` PipelineRun when a comment on a pull request starts with `/merge-pr`.
 
+When a comment is not a built-in GitOps command, `on-comment` is the only annotation that Pipelines-as-Code evaluates. Annotations such as `on-event`, `on-target-branch`, `on-label`, and `on-cel-expression` are skipped, so the `merge-pr` PipelineRun above does not need an `on-event` annotation to match the comment.
+
 When the `on-comment` annotation triggers a PipelineRun, Pipelines-as-Code sets the template variable {{ trigger_comment }}. For details, see [Accessing the comment triggering the PipelineRun]({{< relref "/docs/guides/gitops-commands/advanced#accessing-the-comment-triggering-the-pipelinerun" >}}).
 
 The `on-comment` annotation follows the pull_request [Policy]({{< relref "/docs/advanced/policy-authorization" >}}) rules. Only users listed in the pull_request policy can trigger the PipelineRun.

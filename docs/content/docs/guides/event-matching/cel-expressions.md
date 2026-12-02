@@ -67,7 +67,7 @@ The following fields are available inside CEL expressions:
 
 | **Field** | **Description** |
 | --- | --- |
-| `event` | `push`, `pull_request`, or `incoming`. |
+| `event` | The trigger target: `push`, `pull_request`, or `incoming`. This is not the raw event name from the webhook. |
 | `event_type` | The event type from the webhook payload header. This value is provider-specific (for example, GitHub sends `pull_request`, GitLab sends `Merge Request`). |
 | `target_branch` | The branch the event targets (for example, `main` in a pull request that merges into `main`). |
 | `source_branch` | The branch the pull request originates from. On `push` events, this equals `target_branch`. |
@@ -92,6 +92,12 @@ You can find more information about the CEL language spec here:
 
 <https://github.com/google/cel-spec/blob/master/doc/langdef.md>
 {{< /callout >}}
+
+## Comments and CEL expressions
+
+The `event` variable is the trigger target, not the event name from the webhook. When someone comments on a pull request, GitHub sends an `issue_comment` webhook, but Pipelines-as-Code sets `event` to `pull_request` for the matching. An expression such as `event == "issue_comment"` therefore never evaluates to `true`. To inspect the raw event name from the webhook, use the `headers` variable, for example `headers['x-github-event']`.
+
+CEL expressions cannot match pull request comments either. When a comment is not a built-in [GitOps command]({{< relref "/docs/guides/gitops-commands" >}}), Pipelines-as-Code evaluates only the `on-comment` annotations of the PipelineRuns and skips every `on-cel-expression` annotation. An expression such as `body.comment.body.matches("^/merge-pr$")` never triggers a PipelineRun. To trigger a PipelineRun from a comment, use the [`on-comment`]({{< relref "/docs/guides/event-matching/comment-and-label" >}}) annotation.
 
 ## Custom parameters in CEL expressions: limitations
 
